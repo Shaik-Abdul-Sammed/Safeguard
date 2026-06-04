@@ -64,6 +64,7 @@ export interface AnalysisResponse {
         is_safe_content: boolean;
         visual_anomalies: string[];
         ocr_text_risk: "Low" | "Medium" | "High";
+        ocr_text?: string;
     };
     counterfactual_safe_conditions: string[];
     campaign_detected: boolean;
@@ -171,7 +172,8 @@ export async function analyzeContent(text: string, imageBase64?: string, useMock
       }
     `;
 
-        const parts: any[] = [{ text: prompt }];
+        type ModelPart = { text: string } | { inlineData: { data: string; mimeType: string } };
+        const parts: ModelPart[] = [{ text: prompt }];
         if (imageBase64) {
             const base64Data = imageBase64.replace(/^data:image\/\w+;base64,/, "");
             parts.push({
@@ -207,7 +209,7 @@ function getMockAnalysis(text: string): AnalysisResponse {
 
     // Initialize risk score and signals
     let riskScore = 0;
-    const detectedSignals: any = {
+    const detectedSignals: AnalysisResponse['detected_signals'] = {
         urgency: false,
         impersonation: false,
         otp_request: false,
@@ -309,7 +311,7 @@ function getMockAnalysis(text: string): AnalysisResponse {
     }
 
     // 8. EMAIL ANALYSIS (if email format detected)
-    let emailAnalysis = {
+    const emailAnalysis = {
         is_email: false,
         sender_domain_mismatch: false,
         suspicious_subject: false,
@@ -359,8 +361,8 @@ function getMockAnalysis(text: string): AnalysisResponse {
     }
 
     // 10. SAFE INDICATORS (Reduce risk score)
-    const safeIndicators = ['thank you', 'regards', 'official', 'customer service', 'help desk'];
-    const safeMatches = safeIndicators.filter(kw => lowerText.includes(kw));
+    // Keep a list here for future heuristics (currently unused)
+    // const safeIndicators = ['thank you', 'regards', 'official', 'customer service', 'help desk'];
 
     // Very casual/normal conversation
     const casualPhrases = ['can you', 'could you', 'please send', 'notes', 'homework', 'meeting'];
@@ -371,7 +373,7 @@ function getMockAnalysis(text: string): AnalysisResponse {
 
     // If demo match found, use its risk level but with calculated score
     if (demoMatch) {
-        const demoRiskMap: any = {
+        const demoRiskMap: Record<string, number> = {
             'CRITICAL': 90,
             'HIGH': 75,
             'MEDIUM': 50,
@@ -382,7 +384,7 @@ function getMockAnalysis(text: string): AnalysisResponse {
         return {
             is_fraud: demoMatch.riskLevel !== 'LOW',
             risk_score: riskScore,
-            risk_level: demoMatch.riskLevel as any,
+            risk_level: demoMatch.riskLevel as AnalysisResponse['risk_level'],
             fraud_type: [demoMatch.fraudType],
             why_fraud: [demoMatch.explanation],
             risky_phrases: riskyPhrases.length > 0 ? riskyPhrases : ["account blocked"],

@@ -10,6 +10,8 @@ class RiskLevel(str, Enum):
     HIGH = "high"
     CRITICAL = "critical"
 
+
+
 class DetectionLog(BaseModel):
     id: Optional[str] = Field(default=None, alias="_id")
     user_id: str
@@ -25,6 +27,8 @@ class DetectionLog(BaseModel):
     }
     explanation: Optional[str] = None
 
+
+
 class UserData(BaseModel):
     id: Optional[str] = Field(default=None, alias="_id")
     user_id: str
@@ -34,6 +38,8 @@ class UserData(BaseModel):
     last_login: Optional[datetime] = None
     risk_profile: Dict[str, Any] = Field(default_factory=dict)
     flags: List[str] = Field(default_factory=list)  # e.g., ["suspicious_activity", "high_risk"]
+
+
 
 class RiskScore(BaseModel):
     id: Optional[str] = Field(default=None, alias="_id")
@@ -48,6 +54,8 @@ class RiskScore(BaseModel):
 
 
 # Ingestion request/response models
+
+
 class TextIngestRequest(BaseModel):
     source: str = Field(..., description="Source type: sms, email, social")
     user_id: Optional[str] = None
@@ -59,6 +67,8 @@ class UrlIngestRequest(BaseModel):
     url: str = Field(..., description="URL to analyze")
     user_id: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = Field(default_factory=dict)
+
+
 
 
 class TransactionIngestRequest(BaseModel):
@@ -79,6 +89,8 @@ class IngestResponse(BaseModel):
     details: Optional[Dict[str, Any]] = None
 
 # Ingestion Request Models
+
+
 class TextIngestionRequest(BaseModel):
     content: str = Field(..., min_length=1, max_length=10000)
     source_type: str = Field(..., pattern="^(sms|email|social_media)$")
@@ -90,6 +102,8 @@ class URLIngestionRequest(BaseModel):
     user_id: Optional[str] = None
     metadata: Optional[Dict[str, Any]] = Field(default_factory=dict)
 
+
+
 class TransactionIngestionRequest(BaseModel):
     amount: float = Field(gt=0)
     currency: str = Field(min_length=3, max_length=3)
@@ -100,6 +114,8 @@ class TransactionIngestionRequest(BaseModel):
     metadata: Optional[Dict[str, Any]] = Field(default_factory=dict)
 
 # Response Models
+
+
 class IngestionResponse(BaseModel):
     request_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     risk_score: float = Field(ge=0, le=100)
@@ -108,6 +124,8 @@ class IngestionResponse(BaseModel):
     alert_triggered: bool = False
     alert_message: Optional[str] = None
     timestamp: datetime = Field(default_factory=datetime.utcnow)
+
+
 
 class ErrorResponse(BaseModel):
     error: str

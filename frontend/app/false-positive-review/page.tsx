@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, CheckCircle, ShieldCheck, Image as ImageIcon, MessageSquare } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, Image as ImageIcon } from 'lucide-react';
 
 export default function FalsePositiveReviewPage() {
     return (
@@ -39,7 +39,7 @@ export default function FalsePositiveReviewPage() {
                         <p className="text-sm text-muted-foreground">
                             Our AI detects when an image is a standard photograph without forensic anomalies (text overlays, mismatched fonts).
                             <br /><br />
-                            <strong>Why it's Safe:</strong> "Zero OCR text detected. No compression artifacts typical of forwarded scam banners."
+                            <strong>Why it's Safe:</strong> Zero OCR text detected. No compression artifacts typical of forwarded scam banners.
                         </p>
                     </div>
                 </div>
@@ -48,7 +48,7 @@ export default function FalsePositiveReviewPage() {
                 <div className="bg-card border border-border rounded-xl overflow-hidden shadow-sm">
                     <div className="h-48 bg-muted flex items-center justify-center p-8">
                         <div className="bg-white dark:bg-slate-800 p-4 rounded-lg shadow-sm w-full">
-                            <p className="text-sm text-center">"Hey mom, I'll be home late for dinner. Love you!"</p>
+                            <p className="text-sm text-center">Hey mom, I&apos;ll be home late for dinner. Love you!</p>
                         </div>
                     </div>
                     <div className="p-6">
@@ -58,9 +58,9 @@ export default function FalsePositiveReviewPage() {
                         </div>
                         <h3 className="font-bold text-lg mb-2">Personal Conversations</h3>
                         <p className="text-sm text-muted-foreground">
-                            The model distinguishes betweeen 'Urgency' (Scam) and 'Personal Updates'.
+                            The model distinguishes between 'Urgency' (Scam) and 'Personal Updates'.
                             <br /><br />
-                            <strong>Why it's Safe:</strong> "Sentiment is warm/neutral. No financial keywords. No external links."
+                            <strong>Why it's Safe:</strong> Sentiment is warm/neutral. No financial keywords. No external links.
                         </p>
                     </div>
                 </div>

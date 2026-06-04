@@ -13,6 +13,13 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  // Project-specific rule overrides
+  {
+    rules: {
+      // Relax this rule because the app contains intentional example strings
+      'react/no-unescaped-entities': 'off'
+    }
+  }
 ]);
 
 export default eslintConfig;

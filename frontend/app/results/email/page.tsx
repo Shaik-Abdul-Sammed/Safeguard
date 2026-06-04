@@ -3,10 +3,8 @@
 import React, { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useFraudStore } from '@/store/useFraudStore';
-import { RiskMeter } from '@/components/results/RiskMeter';
-import { ArrowLeft, Loader2, Check, AlertOctagon, Mail, ShieldAlert, ShieldCheck, UserX, Globe, AlertTriangle } from 'lucide-react';
+import { ArrowLeft, Loader2, Mail, ShieldAlert, ShieldCheck, UserX, Globe, AlertTriangle } from 'lucide-react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 
 export default function EmailResultPage() {

@@ -51,7 +51,8 @@ export function GoogleLinkCheck({ url }: { url: string }) {
 
                 <button
                     onClick={handleCheck}
-                    className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap"
+                    disabled={checking}
+                    className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-all flex items-center gap-2 whitespace-nowrap disabled:opacity-60"
                 >
                     Check Link on Google
                     <ExternalLink className="w-3 h-3" />

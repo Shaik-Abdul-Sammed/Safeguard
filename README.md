@@ -1,100 +1,82 @@
-# 🛡️ AI Fraud Detector (FraudGuard)
-> **Multi-Modal AI Intelligence for Prevention of Digital Scams**
+# 🛡️ Safeguard
 
-![License](https://img.shields.io/badge/License-MIT-blue.svg)
-![Status](https://img.shields.io/badge/Status-Production%20Ready-green.svg)
-![Tech](https://img.shields.io/badge/Tech-Next.js%20%7C%20Gemini%20AI%20%7C%20Python-indigo.svg)
+Multi-modal AI assistant to detect and explain digital fraud across text, images, links and emails.
 
-**FraudGuard** is a state-of-the-art AI system designed to detect, analyze, and explain digital fraud across multiple modalities: **Text, Images, Links, and Emails**. Unlike traditional rule-based systems, it uses Google's **Gemini 1.5 Pro/Flash** to "reason" about fraud, understanding context, detecting visual manipulation, and verifying sender identity.
+Badges: License: MIT. Status: Active.
 
----
+## Summary
 
-## 🌟 Key Features
+FraudGuard combines a TypeScript/Next.js frontend with a Python FastAPI backend to provide explainable signals for suspicious content. The project is split into two main folders:
 
-### 1. 📧 Deep Email Forensics
-*   **Identity Verification**: Cross-checks the "Claimed Identity" (e.g., "We are PayPal") against the actual **Sender Address**.
-*   **Spoofing Detection**: Instantly flags generic domains (Gmail/Outlook) used for official business.
-*   **Psychological Analysis**: Detects urgency triggers and panic-inducing language in subject lines.
+- `frontend/` — Next.js app (React + TypeScript)
+- `backend/` — FastAPI service (Python)
 
-### 2. 📸 Visual Fraud Detection
-*   **Safe Image Calibration**: Our *Calibrated AI* distinguishes between a scam screenshot and a harmless family photo.
-*   **Manipulation Check**: Detects bad Photoshop jobs, fake text overlays, and stolen branding usage.
+## What I changed
 
-### 3. 🏦 Bank & Typosquatting Guard
-*   **Link Verification**: Checks for subtle domain typos (e.g., `hdfkbank.com` vs `hdfcbank.com`).
-*   **Official Registry**: Cross-references against a known list of official banking domains.
+- Improved and clarified setup and run instructions in this README.
 
-### 4. 🧠 Explainable AI (XAI)
-*   **No Black Box**: Every verdict comes with a natural language explanation (`Why it is Risky` vs `What would make it Safe`).
-*   **Signal Matrix**: A breakdown of specific signals (Urgency, Impersonation, OTP Request, etc.).
+## Quickstart (recommended)
 
----
+Prerequisites:
 
-## 🏗️ Tech Stack
+- Node.js 18+ (for frontend)
+- npm (or pnpm)
+- Python 3.10+ (for backend)
 
-*   **Frontend**: Next.js 14+ (App Router), TailwindCSS, Framer Motion (Cinematic UI).
-*   **AI Engine**: Google Gemini 1.5 (Multimodal Vision & Text), In-Context Learning (Few-Shot).
-*   **Backend Support**: Python (FastAPI) for advanced data fusion (optional/fallback).
-*   **Dataset**: Custom datasets (`spam_texts.csv`) injected for pattern matching.
+Steps:
 
----
+1. Clone the repo
 
-## 🚀 Getting Started
+```bash
+git clone https://github.com/Abdul9010150809/AI-Fraud-detect.git
+cd AI-Fraud-detect
+```
 
-### Prerequisites
-*   Node.js 18+
-*   npm
-*   Google Gemini API Key
+2. Backend: create a virtualenv and install dependencies
 
-### Installation
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+```
 
-1.  **Clone the Repo**
-    ```bash
-    git clone https://github.com/Abdul9010150809/AI-Fraud-detect.git
-    cd AI-Fraud-detect
-    ```
+Start the backend (development):
 
-2.  **Install Frontend Dependencies**
-    ```bash
-    cd frontend
-    npm install
-    # Install legacy peer deps if needed
-    npm install --legacy-peer-deps
-    ```
+```bash
+cd backend
+# Uses uvicorn to run the FastAPI app
+uvicorn main:app --reload --port 8000
+```
 
-3.  **Environment Setup**
-    Create a `.env.local` file in `/frontend`:
-    ```bash
-    NEXT_PUBLIC_GEMINI_API_KEY=your_gemini_key_here
-    ```
+3. Frontend: install and run
 
-4.  **Run the App**
-    ```bash
-    npm run dev
-    ```
-    Visit `http://localhost:3000`
+```bash
+cd frontend
+npm install
+# start dev server
+npm run dev
+```
 
----
+Note: If `next` or `npm` commands are not found, install Node.js and npm first.
 
-## 🕹️ Demo Workflows
+## Environment variables
 
-### Scenario A: The "Fake PayPal" Email
-1.  Go to **/email-analysis**.
-2.  Enter Sender: `support-team@gmail.com`
-3.  Enter Body: "Your account is limited. Click here to restore."
-4.  **Result**: 🔴 **Sender Mismatch**. The AI knows PayPal doesn't use Gmail.
+- Frontend: create `frontend/.env.local` and set `NEXT_PUBLIC_GEMINI_API_KEY` if using Gemini.
+- Backend: add `.env` or export values used by `backend/config.py` (e.g., MongoDB URI, Redis URL).
 
-### Scenario B: The "Lottery" Screenshot
-1.  Go to **/image-analysis**.
-2.  Upload `scam_lottery_winner.png`.
-3.  **Result**: 🔴 **Visual Fraud**. Text overlay analysis confirms it's a fake template.
+## Development notes
 
----
+- The backend compiled successfully during an automated compile check. If you want me to run the full frontend type-check and build, I can install Node.js and project dependencies in this environment (ask me to proceed).
 
-## 🤝 Contributing
-We welcome contributions! Please fork the repo and submit a PR.
+## Troubleshooting
 
----
+- `next: not found` during build: install Node.js and run `npm install` inside `frontend/`.
+- Backend dependency issues: ensure the virtualenv is activated before running `pip install`.
 
-## 📄 License
-MIT License. Built for the AI Hackathon 2026.
+## Contributing
+
+Fork the repo and open a PR. For large changes, open an issue first to discuss design.
+
+## License
+
+MIT License.

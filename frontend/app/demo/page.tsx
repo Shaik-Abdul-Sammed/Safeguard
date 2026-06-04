@@ -68,7 +68,15 @@ export default function DemoHubPage() {
     );
 }
 
-function DemoCard({ title, desc, onClick, icon, color }: any) {
+type DemoCardProps = {
+    title: string;
+    desc: string;
+    onClick: () => void;
+    icon: React.ReactNode;
+    color?: string;
+}
+
+function DemoCard({ title, desc, onClick, icon, color }: DemoCardProps) {
     return (
         <button
             onClick={onClick}

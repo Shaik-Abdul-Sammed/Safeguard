@@ -3,11 +3,8 @@
 import React, { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useFraudStore } from '@/store/useFraudStore';
-import { RiskMeter } from '@/components/results/RiskMeter';
-import { TextHighlighter } from '@/components/results/TextHighlighter';
-import { ArrowLeft, Loader2, Check, AlertOctagon, Info, Image as ImageIcon, Sparkles, Scan, Eye, Database, FileText, AlignLeft, ShieldCheck, XCircle, Landmark as LandmarkIcon, SpellCheck, Mail, Paperclip, AlertTriangle, Smartphone, Search } from 'lucide-react';
+import { Loader2, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 
 export default function ResultsPage() {
     const router = useRouter();
@@ -33,22 +30,6 @@ export default function ResultsPage() {
 
     if (!result) return null;
 
-    // Stagger animation variants
-    const container = {
-        hidden: { opacity: 0 },
-        show: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1
-            }
-        }
-    };
-
-    const item = {
-        hidden: { opacity: 0, y: 20 },
-        show: { opacity: 1, y: 0 }
-    };
-
     const isSafeImage = result.image_analysis?.is_safe_content;
     const ocrTextRisk = result.image_analysis?.ocr_text_risk;
     // Assume backend now returns result.image_analysis.ocr_text (string) if OCR found text
@@ -56,16 +37,7 @@ export default function ResultsPage() {
     // Only mark as safe if image is safe, ocr risk is low, AND no OCR text is detected
     const isImageOnlyNormal = image && isSafeImage && ocrTextRisk === 'Low' && (!ocrText || ocrText.trim() === '');
 
-    // Google Search Comparison Function
-    const handleGoogleSearch = () => {
-        // Extract key phrases from the text for better search results
-        const searchText = inputText || '';
-        const truncatedText = searchText.substring(0, 200); // Limit to 200 chars for URL
-        const searchQuery = `is this fraud scam: ${truncatedText}`;
-        const encodedQuery = encodeURIComponent(searchQuery);
-        const googleSearchUrl = `https://www.google.com/search?q=${encodedQuery}`;
-        window.open(googleSearchUrl, '_blank');
-    };
+    // (Google search helper removed — not used in UI)
 
     // If image is present, is_safe_content is true, and ocr_text_risk is 'Low', show a clear normal/safe verdict and skip fraud details
     if (isImageOnlyNormal) {
@@ -76,6 +48,7 @@ export default function ResultsPage() {
                     <span className="text-2xl font-bold">Image is Safe</span>
                 </div>
                 <div className="mb-4">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={image} alt="Analyzed" className="mx-auto rounded-lg border border-border object-cover max-h-64" />
                 </div>
                 <h2 className="text-xl font-semibold mb-2">No text detected in the image.</h2>

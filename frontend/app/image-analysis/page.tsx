@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useFraudStore } from '@/store/useFraudStore';
 import { analyzeContent } from '@/lib/gemini';
 import { useDropzone } from 'react-dropzone';
-import { Image as ImageIcon, Scan, Loader2, ArrowLeft, Upload, X, Eye } from 'lucide-react';
+import { Image as ImageIcon, Scan, Loader2, ArrowLeft, Upload, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
@@ -74,6 +74,7 @@ export default function ImageAnalysisPage() {
 
                 {image ? (
                     <div className="relative w-full h-full p-4 flex items-center justify-center group">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={image} alt="Forensics Target" className="max-h-[350px] object-contain rounded-lg shadow-lg" />
                         <button
                             onClick={(e) => { e.stopPropagation(); setImage(null); }}

@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 # Load environment variables from .env file
 load_dotenv()
 
+
 class Config:
     # MongoDB Atlas Configuration
     MONGODB_URL = os.getenv("MONGODB_URL", "mongodb://localhost:27017")

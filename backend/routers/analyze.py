@@ -10,6 +10,7 @@ from typing import Dict, Any, Optional, List, Union
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field, validator
 from datetime import datetime
+import re
 
 logger = logging.getLogger(__name__)
 
@@ -37,11 +38,11 @@ async def rate_limiter(request: Request):
         if not rec or now - rec['start'] > RATE_WINDOW:
             _RATE_LIMIT_STORE[client] = {'count': 1, 'start': now}
             return
-        if rec['count'] >= RATE_LIMIT:
-            raise HTTPException(
-                status_code=429, 
-                detail="Too many requests. Please try again later."
-            )
+            if rec['count'] >= RATE_LIMIT:
+                raise HTTPException(
+                    status_code=429,
+                    detail="Too many requests. Please try again later.",
+                )
         rec['count'] += 1
 
 
@@ -170,8 +171,8 @@ async def analyze_text(
     except ImportError as e:
         logger.error(f"Failed to import text classifier: {e}")
         raise HTTPException(
-            status_code=500, 
-            detail="Classification service unavailable"
+            status_code=500,
+            detail="Classification service unavailable",
         )
     except Exception as e:
         logger.exception(f"Error analyzing text: {e}")
@@ -204,4 +205,4 @@ async def clear_analysis_log():
     return {"status": "cleared", "count": 0}
 
 
-import re  # Import for sanitization function
+

@@ -5,6 +5,7 @@ class TextClassifier:
     def predict(self, text):
         return "Not Implemented"
 
+
 class RiskLevel:
     LOW = "low"
     MEDIUM = "medium"

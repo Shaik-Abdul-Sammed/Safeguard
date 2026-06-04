@@ -1,6 +1,6 @@
 "use client"
 
-import { CheckCircle, ArrowDown, Brain, Link as LinkIcon, ShieldAlert, FileText, Search } from 'lucide-react';
+import { CheckCircle, Brain, Link as LinkIcon, ShieldAlert, FileText, Search } from 'lucide-react';
 import { useFraudStore } from '@/store/useFraudStore';
 import Link from 'next/link';
 

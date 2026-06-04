@@ -13,6 +13,7 @@ from backend.database.redis import redis_conn
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup
@@ -37,6 +38,7 @@ async def lifespan(app: FastAPI):
     await redis_conn.close()
     await mongodb_conn.close()
     logger.info("Database connections closed")
+
 
 app = FastAPI(
     title="AI Fraud Detection API",

@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useFraudStore } from '@/store/useFraudStore';
 import { analyzeContent } from '@/lib/gemini';
-import { Mail, Paperclip, Send, Loader2, ArrowLeft, Shield } from 'lucide-react';
+import { Mail, Send, Loader2, ArrowLeft, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '../../components/ui/input';
 import { Textarea } from '@/components/ui/textarea';

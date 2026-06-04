@@ -1,5 +1,4 @@
 import logging
-from typing import Any
 
 logger = logging.getLogger(__name__)
 
@@ -12,6 +11,17 @@ class MongoDBConnection:
     async def connect(self):
         try:
             # Lazy import to avoid requiring motor at static-check time
+            # Ensure pymongo exposes expected symbols for motor compatibility
+            try:
+                import importlib
+                pymongo_cursor = importlib.import_module('pymongo.cursor')
+                pymongo_cursor_shared = importlib.import_module('pymongo.cursor_shared')
+                if not hasattr(pymongo_cursor, '_QUERY_OPTIONS'):
+                    setattr(pymongo_cursor, '_QUERY_OPTIONS', getattr(pymongo_cursor_shared, '_QUERY_OPTIONS', {}))
+            except Exception:
+                # If this fails, continue and let the motor import raise if incompatible
+                pass
+
             import motor.motor_asyncio as motor
             from backend.config import Config
 

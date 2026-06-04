@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useFraudStore } from '@/store/useFraudStore';
 import { analyzeContent } from '@/lib/gemini';
 import { useDropzone } from 'react-dropzone';
-import { Upload, X, Loader2, Image as ImageIcon, ScanLine, Shield } from 'lucide-react';
+import { Upload, X, ScanLine, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Card } from '@/components/ui/card';
@@ -17,7 +17,7 @@ export default function AnalyzePage() {
         inputText, setInputText,
         image, setImage,
         setIsAnalyzing, setResult,
-        demoMode, isAnalyzing: globalIsAnalyzing
+        demoMode
     } = useFraudStore();
 
     const [isLoading, setIsLoading] = useState(false);
@@ -115,6 +115,7 @@ export default function AnalyzePage() {
                     <input {...getInputProps()} />
                     {image ? (
                         <div className="relative inline-block">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={image} alt="Upload preview" className="h-48 rounded-lg shadow-md object-contain" />
                             <button
                                 onClick={(e) => { e.stopPropagation(); setImage(null); }}

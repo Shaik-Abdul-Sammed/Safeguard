@@ -4,6 +4,7 @@ from backend.config import Config
 
 logger = logging.getLogger(__name__)
 
+
 class RedisConnection:
     def __init__(self):
         self.client: redis.Redis = None
@@ -49,4 +50,5 @@ class RedisConnection:
         await self.client.delete(key)
 
 # Global instance
+
 redis_conn = RedisConnection()

@@ -66,7 +66,7 @@ async def ingest_text(payload: schemas.TextIngestRequest, background: Background
         if result.is_fraud:
             alert = f"FRAUD DETECTED! Level: {result.risk_level}"
             if result.risk_score > 80:
-                 alert += " (High Confidence)"
+                alert += " (High Confidence)"
             background.add_task(trigger_alert, alert, {"user_id": payload.user_id, "risk": result.risk_level})
 
         processing_time = time.time() - start
